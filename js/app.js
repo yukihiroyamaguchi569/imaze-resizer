@@ -1,15 +1,21 @@
 (function () {
   var currentImage = null;
   var previewContainer = document.getElementById('preview');
+  var uploadPreviewEl = document.getElementById('upload-preview');
+  var downloadAllBtn = document.getElementById('download-all-btn');
   var dropZone = document.getElementById('drop-zone');
   var fileInput = document.getElementById('file-input');
   var outputFormatPng = document.getElementById('output-png');
   var outputFormatIco = document.getElementById('output-ico');
+  var generatedItems = [];
 
   var PRESETS = [
     { id: 'favicon', label: 'Favicon', sizes: [16, 32], forceIco: true },
+    { id: '16', label: '16×16', sizes: [16], forceIco: false },
+    { id: '32', label: '32×32', sizes: [32], forceIco: false },
+    { id: '48', label: '48×48', sizes: [48], forceIco: false },
+    { id: '128', label: '128×128', sizes: [128], forceIco: false },
     { id: 'apple-touch', label: 'Apple Touch 180', sizes: [180], forceIco: false },
-    { id: '120', label: '120×120', sizes: [120], forceIco: false },
     { id: '152', label: '152×152', sizes: [152], forceIco: false },
     { id: '192', label: '192×192', sizes: [192], forceIco: false },
     { id: '512', label: '512×512', sizes: [512], forceIco: false }
@@ -36,6 +42,8 @@
   }
 
   function addPreviewItem(label, blob, filename) {
+    generatedItems.push({ blob: blob, filename: filename });
+    if (downloadAllBtn) downloadAllBtn.disabled = false;
     var url = URL.createObjectURL(blob);
     var wrap = document.createElement('div');
     wrap.className = 'preview-item';
@@ -57,10 +65,34 @@
   }
 
   function clearPreview() {
+    generatedItems = [];
+    if (downloadAllBtn) downloadAllBtn.disabled = true;
+    var links = previewContainer.querySelectorAll('.preview-item a[href^="blob:"]');
+    for (var i = 0; i < links.length; i++) {
+      URL.revokeObjectURL(links[i].href);
+    }
+    var imgs = previewContainer.querySelectorAll('.preview-item img');
+    for (var j = 0; j < imgs.length; j++) {
+      if (imgs[j].src && imgs[j].src.indexOf('blob:') === 0) URL.revokeObjectURL(imgs[j].src);
+    }
     previewContainer.innerHTML = '';
-    var items = previewContainer.querySelectorAll('.preview-item img');
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].src) URL.revokeObjectURL(items[i].src);
+  }
+
+  function updateUploadPreview(imageUrl) {
+    if (!uploadPreviewEl) return;
+    uploadPreviewEl.innerHTML = '';
+    uploadPreviewEl.classList.remove('has-image');
+    if (imageUrl) {
+      var img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = 'アップロードした画像';
+      uploadPreviewEl.appendChild(img);
+      uploadPreviewEl.classList.add('has-image');
+    } else {
+      var placeholder = document.createElement('span');
+      placeholder.className = 'upload-preview-placeholder';
+      placeholder.textContent = '画像を選択するとここに表示されます';
+      uploadPreviewEl.appendChild(placeholder);
     }
   }
 
@@ -91,15 +123,7 @@
           });
         })
         .then(function (result) {
-          downloadBlob(result.icoBlob, 'favicon.ico');
           addPreviewItem('favicon.ico', result.icoBlob, 'favicon.ico');
-          result.entries.forEach(function (e, i) {
-            addPreviewItem(
-              sizes[i] + '×' + sizes[i],
-              e.pngBlob,
-              'favicon-' + sizes[i] + 'x' + sizes[i] + '.png'
-            );
-          });
         })
         .catch(function (err) {
           console.error(err);
@@ -117,7 +141,6 @@
           ]);
         })
         .then(function (icoBlob) {
-          downloadBlob(icoBlob, 'icon-' + sizes[0] + 'x' + sizes[0] + '.ico');
           addPreviewItem(sizes[0] + '×' + sizes[0] + ' (ICO)', icoBlob, 'icon-' + sizes[0] + '.ico');
         })
         .catch(function (err) {
@@ -130,7 +153,6 @@
     sizes.forEach(function (s) {
       resizeToBlob(currentImage, s, s).then(function (blob) {
         addPreviewItem(s + '×' + s, blob, 'icon-' + s + 'x' + s + '.png');
-        downloadBlob(blob, 'icon-' + s + 'x' + s + '.png');
       });
     });
   }
@@ -153,12 +175,11 @@
         return window.IcoBuilder.buildIco([
           { width: w, height: h, pngBlob: pngBlob }
         ]).then(function (icoBlob) {
-          downloadBlob(icoBlob, 'icon-' + w + 'x' + h + '.ico');
           addPreviewItem(w + '×' + h + ' (ICO)', icoBlob, 'icon-' + w + 'x' + h + '.ico');
         });
+      } else {
+        addPreviewItem(w + '×' + h, pngBlob, 'icon-' + w + 'x' + h + '.png');
       }
-      addPreviewItem(w + '×' + h, pngBlob, 'icon-' + w + 'x' + h + '.png');
-      downloadBlob(pngBlob, 'icon-' + w + 'x' + h + '.png');
     }).catch(function (err) {
       console.error(err);
       alert('生成に失敗しました');
@@ -180,6 +201,7 @@
       currentImage.dataset.url = url;
       dropZone.classList.add('has-image');
       dropZone.querySelector('.drop-text').textContent = '画像を読み込みました: ' + file.name;
+      updateUploadPreview(url);
     };
     img.onerror = function () {
       URL.revokeObjectURL(url);
@@ -221,5 +243,16 @@
   var customBtn = document.getElementById('custom-resize-btn');
   if (customBtn) {
     customBtn.addEventListener('click', runCustomSize);
+  }
+
+  if (downloadAllBtn) {
+    downloadAllBtn.addEventListener('click', function () {
+      if (generatedItems.length === 0) return;
+      generatedItems.forEach(function (item, i) {
+        setTimeout(function () {
+          downloadBlob(item.blob, item.filename);
+        }, i * 200);
+      });
+    });
   }
 })();

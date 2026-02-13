@@ -32,9 +32,102 @@ body {
 }
 
 .main {
-  max-width: 640px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  max-width: 960px;
   margin: 0 auto;
   padding: 1.5rem 1rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .main {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+.main-left {
+  min-width: 0;
+}
+
+.main-right {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .main-right {
+    position: static;
+  }
+}
+
+.upload-preview-section,
+.generated-section {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-top: 0;
+}
+
+.upload-preview {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+.upload-preview-placeholder {
+  color: #888;
+  font-size: 0.9rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.upload-preview.has-image {
+  min-height: 200px;
+}
+
+.upload-preview img {
+  max-width: 100%;
+  max-height: 280px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.download-all-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #27ae60;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.download-all-btn:hover:not(:disabled) {
+  background: #219653;
+}
+
+.download-all-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
 }
 
 .drop-zone {
@@ -106,8 +199,13 @@ body {
 
 .presets,
 .custom-size,
-.preview-section {
+.output-format {
   margin-top: 1.5rem;
+}
+
+.output-format,
+.presets,
+.custom-size {
   padding: 1rem;
   background: #fff;
   border-radius: 8px;
@@ -203,12 +301,12 @@ body {
 }
 
 .preview-item img {
-  max-width: 80px;
-  max-height: 80px;
   width: auto;
   height: auto;
-  object-fit: contain;
   display: block;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
 }
 
 .preview-label {
@@ -239,4 +337,13 @@ body {
 
 .preview-grid:empty::before {
   content: 'プリセットまたは任意サイズで生成するとここに表示されます';
+}
+
+.generated-section .preview-grid {
+  margin-top: 0;
+}
+
+.generated-section {
+  overflow: auto;
+  max-height: min(80vh, 600px);
 }
