@@ -1,0 +1,242 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f5f5f5;
+}
+
+.header {
+  padding: 1.25rem 1rem;
+  background: #2c3e50;
+  color: #fff;
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 1.5rem;
+  border: 2px dashed #bbb;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: #3498db;
+  background: #f0f8ff;
+}
+
+.drop-zone.has-image {
+  border-style: solid;
+  border-color: #27ae60;
+  background: #e8f8f0;
+}
+
+.drop-text {
+  color: #555;
+  text-align: center;
+}
+
+.drop-zone.has-image .drop-text {
+  color: #1a1a1a;
+}
+
+.file-input {
+  display: none;
+}
+
+.output-format {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.output-format-label {
+  margin-right: 0.75rem;
+  font-weight: 500;
+}
+
+.radio-label {
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+.radio-label input {
+  margin-right: 0.35rem;
+}
+
+.output-format-note {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.presets,
+.custom-size,
+.preview-section {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preset-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  background: #ecf0f1;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.preset-btn:hover {
+  background: #dfe6e9;
+  border-color: #95a5a6;
+}
+
+.preset-btn:active {
+  background: #bdc3c7;
+}
+
+.custom-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.size-input {
+  width: 4rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+}
+
+.size-sep {
+  color: #666;
+}
+
+.custom-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #3498db;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.custom-btn:hover {
+  background: #2980b9;
+}
+
+.custom-btn:active {
+  background: #1c6ea4;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.preview-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.preview-item img {
+  max-width: 80px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.preview-label {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #555;
+  text-align: center;
+  word-break: break-all;
+}
+
+.preview-download {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #3498db;
+  text-decoration: none;
+}
+
+.preview-download:hover {
+  text-decoration: underline;
+}
+
+.preview-grid:empty {
+  display: block;
+  padding: 1rem;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.preview-grid:empty::before {
+  content: 'プリセットまたは任意サイズで生成するとここに表示されます';
+}
