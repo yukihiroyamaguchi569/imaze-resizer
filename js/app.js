@@ -9,6 +9,25 @@
   var outputFormatIco = document.getElementById('output-ico');
   var generatedItems = [];
 
+  function switchTab(panelId) {
+    var tabs = document.querySelectorAll('.tab-btn');
+    var panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(function (t) {
+      t.classList.toggle('active', t.id === 'tab-' + panelId);
+      t.setAttribute('aria-selected', t.classList.contains('active'));
+    });
+    panels.forEach(function (p) {
+      var isActive = p.id === 'panel-' + panelId;
+      p.classList.toggle('active', isActive);
+      p.hidden = !isActive;
+    });
+  }
+
+  var tabResize = document.getElementById('tab-resize');
+  var tabCrop = document.getElementById('tab-crop');
+  if (tabResize) tabResize.addEventListener('click', function () { switchTab('resize'); });
+  if (tabCrop) tabCrop.addEventListener('click', function () { switchTab('crop'); });
+
   var PRESETS = [
     { id: 'favicon', label: 'Favicon', sizes: [16, 32], forceIco: true },
     { id: '16', label: '16×16', sizes: [16], forceIco: false },

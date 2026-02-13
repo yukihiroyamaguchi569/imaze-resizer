@@ -15,74 +15,118 @@
   <header class="header">
     <h1>画像リサイズ</h1>
     <p class="description">Favicon・Apple Touch Icon・指定サイズ用に画像をリサイズできます。画像をドロップまたは選択してください。</p>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" id="tab-resize" aria-selected="true" aria-controls="panel-resize">リサイズ</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-crop" aria-selected="false" aria-controls="panel-crop">クロッピング</button>
+    </nav>
   </header>
 
   <main class="main">
-    <div class="main-left">
-      <div id="drop-zone" class="drop-zone">
-        <span class="drop-text">ここに画像をドロップするか、クリックして選択</span>
-        <input type="file" id="file-input" accept="image/*" class="file-input" hidden>
+    <!-- リサイズパネル -->
+    <div id="panel-resize" class="tab-panel active" role="tabpanel" aria-labelledby="tab-resize">
+      <div class="main-left">
+        <div id="drop-zone" class="drop-zone">
+          <span class="drop-text">ここに画像をドロップするか、クリックして選択</span>
+          <input type="file" id="file-input" accept="image/*" class="file-input" hidden>
+        </div>
+
+        <section class="output-format">
+          <span class="output-format-label">出力形式:</span>
+          <label class="radio-label">
+            <input type="radio" name="output-format" id="output-png" value="png" checked>
+            PNG
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="output-format" id="output-ico" value="ico">
+            ICO
+          </label>
+          <span class="output-format-note">（Favicon ボタンは常に ICO で出力）</span>
+        </section>
+
+        <section class="presets">
+          <h2 class="section-title">プリセット</h2>
+          <div class="preset-buttons">
+            <button type="button" id="preset-favicon" class="preset-btn">Favicon</button>
+            <button type="button" id="preset-16" class="preset-btn">16×16</button>
+            <button type="button" id="preset-32" class="preset-btn">32×32</button>
+            <button type="button" id="preset-48" class="preset-btn">48×48</button>
+            <button type="button" id="preset-128" class="preset-btn">128×128</button>
+            <button type="button" id="preset-apple-touch" class="preset-btn">Apple Touch 180</button>
+            <button type="button" id="preset-152" class="preset-btn">152×152</button>
+            <button type="button" id="preset-192" class="preset-btn">192×192</button>
+            <button type="button" id="preset-512" class="preset-btn">512×512</button>
+          </div>
+        </section>
+
+        <section class="custom-size">
+          <h2 class="section-title">任意サイズ</h2>
+          <div class="custom-size-row">
+            <label>
+              幅 <input type="number" id="custom-width" min="1" max="2048" value="64" class="size-input">
+            </label>
+            <span class="size-sep">×</span>
+            <label>
+              高さ <input type="number" id="custom-height" min="1" max="2048" value="64" class="size-input">
+            </label>
+            <button type="button" id="custom-resize-btn" class="custom-btn">このサイズでリサイズ</button>
+          </div>
+        </section>
       </div>
 
-      <section class="output-format">
-        <span class="output-format-label">出力形式:</span>
-        <label class="radio-label">
-          <input type="radio" name="output-format" id="output-png" value="png" checked>
-          PNG
-        </label>
-        <label class="radio-label">
-          <input type="radio" name="output-format" id="output-ico" value="ico">
-          ICO
-        </label>
-        <span class="output-format-note">（Favicon ボタンは常に ICO で出力）</span>
-      </section>
-
-      <section class="presets">
-        <h2 class="section-title">プリセット</h2>
-        <div class="preset-buttons">
-          <button type="button" id="preset-favicon" class="preset-btn">Favicon</button>
-          <button type="button" id="preset-16" class="preset-btn">16×16</button>
-          <button type="button" id="preset-32" class="preset-btn">32×32</button>
-          <button type="button" id="preset-48" class="preset-btn">48×48</button>
-          <button type="button" id="preset-128" class="preset-btn">128×128</button>
-          <button type="button" id="preset-apple-touch" class="preset-btn">Apple Touch 180</button>
-          <button type="button" id="preset-152" class="preset-btn">152×152</button>
-          <button type="button" id="preset-192" class="preset-btn">192×192</button>
-          <button type="button" id="preset-512" class="preset-btn">512×512</button>
-        </div>
-      </section>
-
-      <section class="custom-size">
-        <h2 class="section-title">任意サイズ</h2>
-        <div class="custom-size-row">
-          <label>
-            幅 <input type="number" id="custom-width" min="1" max="2048" value="64" class="size-input">
-          </label>
-          <span class="size-sep">×</span>
-          <label>
-            高さ <input type="number" id="custom-height" min="1" max="2048" value="64" class="size-input">
-          </label>
-          <button type="button" id="custom-resize-btn" class="custom-btn">このサイズでリサイズ</button>
-        </div>
-      </section>
+      <aside class="main-right">
+        <section class="upload-preview-section">
+          <h2 class="section-title">アップロードした画像</h2>
+          <div id="upload-preview" class="upload-preview">
+            <span class="upload-preview-placeholder">画像を選択するとここに表示されます</span>
+          </div>
+        </section>
+        <section class="generated-section">
+          <h2 class="section-title">生成した画像</h2>
+          <button type="button" id="download-all-btn" class="download-all-btn" disabled>すべてダウンロード</button>
+          <div id="preview" class="preview-grid"></div>
+        </section>
+      </aside>
     </div>
 
-    <aside class="main-right">
-      <section class="upload-preview-section">
-        <h2 class="section-title">アップロードした画像</h2>
-        <div id="upload-preview" class="upload-preview">
-          <span class="upload-preview-placeholder">画像を選択するとここに表示されます</span>
+    <!-- クロッピングパネル -->
+    <div id="panel-crop" class="tab-panel" role="tabpanel" aria-labelledby="tab-crop" hidden>
+      <div class="crop-layout">
+        <aside class="crop-sidebar">
+          <section class="crop-controls">
+            <h2 class="section-title">クロッピング</h2>
+            <div class="crop-upload-wrap">
+              <input type="file" id="crop-file-input" accept="image/*" class="file-input" hidden>
+              <button type="button" id="crop-upload-btn" class="crop-upload-btn">画像をアップロード</button>
+            </div>
+            <div class="crop-size-row">
+              <label>幅 <input type="number" id="crop-width" min="1" value="200" class="size-input"></label>
+              <span class="size-sep">×</span>
+              <label>高さ <input type="number" id="crop-height" min="1" value="200" class="size-input"></label>
+            </div>
+            <button type="button" id="crop-do-btn" class="custom-btn" disabled>切り抜く</button>
+            <section class="crop-format">
+              <span class="output-format-label">ダウンロード形式:</span>
+              <label class="radio-label"><input type="radio" name="crop-format" value="png" checked> PNG</label>
+              <label class="radio-label"><input type="radio" name="crop-format" value="jpeg"> JPEG</label>
+            </section>
+            <button type="button" id="crop-download-btn" class="custom-btn" disabled>ダウンロード</button>
+          </section>
+        </aside>
+        <div class="crop-preview-wrap">
+          <div id="crop-preview" class="crop-preview">
+            <span class="crop-preview-placeholder">画像をアップロードするとプレビューが表示されます</span>
+            <div id="crop-overlay-container" class="crop-overlay-container" hidden>
+              <img id="crop-preview-img" class="crop-preview-img" alt="プレビュー" draggable="false">
+              <div id="crop-overlay" class="crop-overlay" role="img" aria-label="切り抜き範囲"></div>
+            </div>
+          </div>
         </div>
-      </section>
-      <section class="generated-section">
-        <h2 class="section-title">生成した画像</h2>
-        <button type="button" id="download-all-btn" class="download-all-btn" disabled>すべてダウンロード</button>
-        <div id="preview" class="preview-grid"></div>
-      </section>
-    </aside>
+      </div>
+    </div>
   </main>
 
   <script src="js/ico-builder.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/crop.js"></script>
 </body>
 </html>
